@@ -15,9 +15,7 @@
   "dependencies": {
     "next": "15.5.0",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
-  },
-  "optionalDependencies": {
+    "react-dom": "19.1.0",
     "ws": "^8.18.3"
   },
   "devDependencies": {

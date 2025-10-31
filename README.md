@@ -67,31 +67,45 @@ npm install
 
 ### Running Demo on Two Different Computers
 
-For a real demo with two separate computers on the same network:
+**For a real demo with two separate computers on the same network:**
 
-1. **On Computer 1 (Server):**
+#### Quick Setup:
+
+1. **On Server Computer:**
 
    ```bash
-   # Start both servers
-   npm run dev
-   npm run signaling
+   npm run dev        # Port 3000
+   npm run signaling  # Port 8888
    ```
 
-2. **Find your IP address:**
+   Note the Network IP shown (e.g., `http://10.100.102.223:3000`)
 
-   - Windows: `ipconfig` (look for IPv4 Address)
-   - The dev server will show: `Network: http://YOUR_IP:3000`
+2. **On BOTH Computers - Start Chrome with special flag:**
 
-3. **On Computer 1:**
+   **Option A: Use batch file (Windows):**
 
-   - Open browser: `http://localhost:3000/demo`
-   - Select "User 1" → "Start Chat"
+   - Edit `run-chrome-insecure.bat` with your IP
+   - Double-click to run
 
-4. **On Computer 2:**
-   - Open browser: `http://YOUR_IP:3000/demo` (use Computer 1's IP)
-   - Select "User 2" → "Start Chat"
+   **Option B: Manual command:**
 
-**Note:** For network access, you need HTTPS for camera to work. Currently configured for localhost testing.
+   ```bash
+   chrome.exe --unsafely-treat-insecure-origin-as-secure="http://YOUR_IP:3000" --user-data-dir=C:\temp\chrome-demo
+   ```
+
+3. **Run Demo:**
+   - **Computer 1:** `http://YOUR_IP:3000/demo` → User 1 → Start Chat
+   - **Computer 2:** `http://YOUR_IP:3000/demo` → User 2 → Start Chat
+   - **Both users see each other!** ✅
+
+**Alternative - Firefox:**
+
+- `about:config` → Set `media.devices.insecure.enabled` to `true`
+- `about:config` → Set `media.getusermedia.insecure.enabled` to `true`
+
+📖 **See `NETWORK-DEMO.md` for detailed instructions**
+
+**Note:** This is for demo/development. Production requires HTTPS with valid certificates.
 
 ### Troubleshooting
 
