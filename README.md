@@ -1,36 +1,171 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💕 ספיד דייט - אפליקציית הכרויות עם שיחות וידאו
 
-## Getting Started
+אפליקציית ספיד דייט מודרנית הבנויה עם Next.js ו-TypeScript, המאפשרת למשתמשים לפגוש אנשים חדשים דרך שיחות וידאו קצרות ולהחליט אם הם מעוניינים להמשיך את ההכרות.
 
-First, run the development server:
+## ✨ תכונות
+
+- **דף התחברות** - רישום פשוט עם פרטים בסיסיים
+- **דף חיפוש** - מנגנון התאמה חכם למציאת פרטנרים פוטנציאליים
+- **שיחת וידאו** - שיחות וידאו זמן-אמת עם טיימר של 5 דקות
+- **החלטת מצ'** - בחירה אם להמשיך את ההכרות או לחפש מישהו אחר
+- **ממשק בעברית** - תמיכה מלאה בעברית וחוויית משתמש מותאמת
+- **WebRTC P2P** - שיתוף וידאו אמיתי בין שני מחשבים
+
+## 🚀 התחלה מהירה
+
+### דרישות מוקדמות
+
+- Node.js 18.0 ומעלה
+- npm או yarn
+
+### התקנה והרצה
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## � Demo Instructions - Two Users Video Chat
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Running the Demo (Same Computer - Two Tabs)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**This is the easiest way to test the video chat between two users:**
 
-## Learn More
+1. **Start the servers:**
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   # Terminal 1 - Start the web app
+   npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   # Terminal 2 - Start the signaling server
+   npm run signaling
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Open TWO tabs in the SAME browser** (Chrome or Firefox):
+
+   - **Tab 1**: Go to `http://localhost:3000/demo`
+
+     - Select "User 1"
+     - Click "Start Chat"
+
+   - **Tab 2**: Open another tab at `http://localhost:3000/demo`
+     - Select "User 2"
+     - Click "Start Chat"
+
+3. **Allow camera access** when prompted by the browser
+
+4. **You should now see:**
+   - Each tab shows its own video (local)
+   - Each tab shows the other tab's video (remote)
+   - Two users can see each other! ✅
+
+### Important Notes
+
+- ✅ **Use localhost** - Camera works on `localhost` even with HTTP
+- ✅ **Same browser** - Open both tabs in Chrome OR Firefox (not both)
+- ❌ **Different browsers** - Don't use Chrome + Firefox simultaneously (camera conflict)
+- ⚠️ **VS Code Simple Browser** - Does NOT support camera, use regular browser
+
+### Running Demo on Two Different Computers
+
+For a real demo with two separate computers on the same network:
+
+1. **On Computer 1 (Server):**
+
+   ```bash
+   # Start both servers
+   npm run dev
+   npm run signaling
+   ```
+
+2. **Find your IP address:**
+
+   - Windows: `ipconfig` (look for IPv4 Address)
+   - The dev server will show: `Network: http://YOUR_IP:3000`
+
+3. **On Computer 1:**
+
+   - Open browser: `http://localhost:3000/demo`
+   - Select "User 1" → "Start Chat"
+
+4. **On Computer 2:**
+   - Open browser: `http://YOUR_IP:3000/demo` (use Computer 1's IP)
+   - Select "User 2" → "Start Chat"
+
+**Note:** For network access, you need HTTPS for camera to work. Currently configured for localhost testing.
+
+### Troubleshooting
+
+**Camera Error: "NotReadableError - Camera is being used by another app"**
+
+- Close other browsers or apps using the camera
+- Use two tabs in the SAME browser instead
+
+**Camera Error: "MediaDevices API not supported"**
+
+- Make sure you're using a regular browser (Chrome/Firefox/Edge)
+- VS Code Simple Browser does NOT support camera
+- Use `http://localhost:3000` (not network IP in HTTP mode)
+
+**"Users can't see each other"**
+
+- Make sure both users are in the chat page at the same time
+- Check that signaling server is running (`npm run signaling`)
+- Check browser console for connection errors
+
+**Signaling Server Issues**
+
+- Port 8888 already in use: Kill the process or restart computer
+- Connection refused: Make sure signaling server is running
+
+## 🛠️ טכנולוגיות
+
+- **Next.js 15** - React framework עם App Router
+- **TypeScript** - טיפוסים סטטיים לבטיחות קוד
+- **Tailwind CSS** - עיצוב מודרני ורספונסיבי
+- **WebRTC API** - שיחות וידאו peer-to-peer
+- **WebSocket** - שרת סימון לתיאום WebRTC
+- **STUN Servers** - לחציית NAT וחומות אש
+
+## 🛠️ טכנולוגיות
+
+- **Next.js 15** - React framework עם App Router
+- **TypeScript** - טיפוסים סטטיים לבטיחות קוד
+- **Tailwind CSS** - עיצוב מודרני ורספונסיבי
+- **WebRTC API** - שיחות וידאו (באמצעות Camera API)
+
+## 📱 מבנה האפליקציה
+
+```
+src/app/
+├── page.tsx          # עמוד בית עם הפניה
+├── login/page.tsx    # דף התחברות ורישום
+├── search/page.tsx   # דף חיפוש והתאמה
+├── chat/page.tsx     # דף שיחת וידאו
+└── decision/page.tsx # דף בחירת מצ'
+```
+
+## 🎯 זרימת המשתמש
+
+1. **התחברות** - המשתמש ממלא פרטים בסיסיים (שם, גיל, מגדר, תחומי עניין)
+2. **חיפוש** - המערכת מחפשת התאמה מתאימה על בסיס העדפות
+3. **שיחת וידאו** - שיחת וידאו של 5 דקות עם ההתאמה
+4. **החלטה** - בחירה אם להמשיך את ההכרות או לחפש מישהו אחר
 
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 🔁 Running the demo signaling server (optional)
+
+For LAN demo (see-demo across two machines), run the lightweight signaling server included in `server/signaling.js`.
+
+Install the optional dependency and run:
+
+```powershell
+npm install ws --no-audit --no-fund
+npm run signaling
+```
+
+Signaling listens on port 8888 by default. Start the server on one machine accessible to both demo participants, then open the site on both machines, choose different demo users and the page will try to establish a WebRTC connection.

@@ -1,0 +1,22 @@
+🦊 Firefox Setup for Camera Access on Network
+==================================================
+
+1. Open Firefox
+2. Go to: about:config
+3. Search for: media.devices.insecure.enabled
+4. Set to: true
+5. Search for: media.getusermedia.insecure.enabled  
+6. Set to: true
+7. Restart Firefox
+8. Go to: http://10.100.102.223:8080/demo
+
+Alternative flags to try:
+- media.navigator.permission.disabled = true
+- media.autoplay.default = 0
+- media.autoplay.blocking_policy = 0
+
+🚀 Then test the camera at:
+http://10.100.102.223:8080/demo
+
+📝 If still not working, Chrome with the batch file:
+run-chrome-dev.bat
